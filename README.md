@@ -64,3 +64,18 @@ ShopEase-Ecommerce/
 │
 ├── .gitignore
 └── README.md
+How to Run the Project
+
+1. Clone the Repository
+
+git clone https://github.com/vedantmishra148-dotcom/ShopEase-Ecommerce.git
+
+2. Configure the Database
+
+- Open the Backend project in Visual Studio.
+- Configure the SQL Server connection string in "appsettings.json".
+- Make sure SQL Server is running.
+
+3. Configure JWT
+
+Set the JWT signing key using ASP.NET Core User Secrets or an environment variable. Never publish secret keys.
