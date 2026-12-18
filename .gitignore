@@ -1,0 +1,12 @@
+.vs/
+bin/
+obj/
+*.user
+*.suo
+appsettings.Development.json
+secrets.json
+*.pfx
+*.key
+*.log
+.DS_Store
+Thumbs.db

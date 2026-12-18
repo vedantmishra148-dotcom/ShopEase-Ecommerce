@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Online Shopping</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>ShopEase</h2>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#products">Products</a>
+            <a href="#my-orders">My Orders</a>
+            <a href="#admin-panel">Admin Panel</a>
+            <a href="#account-section">Login / Register</a>
+<span id="account-status">Guest</span>
+<button id="logout-button" type="button" style="display:none;">
+    Logout
+</button>
+<a href="#wishlist-section">Wishlist ❤️</a>
+            <button onclick="toggleCart()">Cart (<span id="cart-count">0</span>)</button>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>Welcome to ShopEase</h1>
+        <p>Shop your favourite products at the best prices.</p>
+        <a href="#products" class="shop-btn">Shop Now</a>
+    </section>
+
+    <section class="categories" id="categories">
+        <h2>Shop by Category</h2>
+        <div class="category-buttons">
+            <button onclick="filterByCategory('all')">All</button>
+            <button onclick="filterByCategory('mobile')">Mobiles</button>
+            <button onclick="filterByCategory('laptop')">Laptops</button>
+            <button onclick="filterByCategory('shoes')">Shoes</button>
+            <button onclick="filterByCategory('watch')">Watches</button>
+        </div>
+    </section>
+
+   <section class="products" id="products">
+    <h2>Our Products</h2>
+
+    <!-- Product Search -->
+    <input type="text" id="searchInput"
+           placeholder="Search products..."
+           oninput="searchProducts()">
+
+    <!-- Product Sorting -->
+    <select id="sort-products">
+        <option value="default">Default Sorting</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="newest">Newest First</option>
+    </select>
+
+    <!-- Products Display -->
+    <div class="product-container" id="product-container">
+    </div>
+</section>
+<!-- PRODUCT DETAILS -->
+<section id="product-details" class="product-details">
+
+    <button type="button" onclick="closeProductDetails()">
+        ← Back to Products
+    </button>
+
+    <div class="details-container">
+
+        <div id="details-image" class="details-image"></div>
+
+        <div class="details-info">
+
+            <h2 id="details-name"></h2>
+
+            <h3 id="details-price"></h3>
+
+            <p id="details-category"></p>
+
+            <p id="details-description"></p>
+
+            <button id="details-add-button" type="button">
+                Add to Cart
+            </button>
+
+        </div>
+
+    </div>
+    <div class="reviews-section">
+    <h2>Customer Reviews</h2>
+
+    <h3 id="average-rating">No ratings yet</h3>
+
+    <div id="reviews-list">
+        <p>No reviews yet.</p>
+    </div>
+
+    <hr>
+
+    <h3>Write a Review</h3>
+
+    <form id="review-form">
+        <label for="review-rating">Your Rating</label>
+
+        <select id="review-rating" required>
+            <option value="">Select Rating</option>
+            <option value="5">★★★★★ - Excellent</option>
+            <option value="4">★★★★ - Very Good</option>
+            <option value="3">★★★ - Good</option>
+            <option value="2">★★ - Fair</option>
+            <option value="1">★ - Poor</option>
+        </select>
+
+        <textarea id="review-text"
+                  placeholder="Write your review..."
+                  required></textarea>
+
+        <button type="submit">Submit Review</button>
+    </form>
+
+    <p id="review-message"></p>
+</div>
+<!-- Related Products -->
+<div class="related-products">
+    <h2>You May Also Like</h2>
+    <div id="related-products-container" class="product-container">
+    </div>
+</div>
+
+</section>
+<!-- CUSTOMER WISHLIST -->
+<section id="wishlist-section" class="wishlist-section">
+
+    <h2>My Wishlist ❤️</h2>
+
+    <div id="wishlist-products" class="product-container">
+        <p>Your wishlist is empty.</p>
+    </div>
+
+</section>
+
+    <section class="cart-section" id="cart-section">
+        <h2>Your Shopping Cart</h2>
+        <div id="cart-items"></div>
+        <h3 id="cart-total">Total: ₹0</h3>
+        <button onclick="clearCart()">Clear Cart</button>
+        <button onclick="showCheckout()">Proceed to Checkout</button>
+    </section>
+    <section id="checkout-section" class="checkout-section">
+    <h2>Checkout</h2>
+
+    <form id="checkout-form">
+        <input type="text" id="customerName"
+            placeholder="Full Name" required>
+
+        <input type="email" id="customerEmail"
+            placeholder="Email Address" required>
+
+        <input type="tel" id="customerPhone"
+            placeholder="Mobile Number" required>
+
+        <textarea id="customerAddress"
+            placeholder="Delivery Address" required></textarea>
+
+        <input type="text" id="customerCity"
+            placeholder="City" required>
+
+        <input type="text" id="customerPincode"
+            placeholder="PIN Code" required>
+
+        <h3>Payment Method</h3>
+
+        <label>
+            <input type="radio" name="payment"
+                value="Cash on Delivery" checked>
+            Cash on Delivery
+        </label>
+
+        <div class="coupon-area">
+    <input type="text" id="coupon-code" placeholder="Enter Coupon Code">
+    <button type="button" id="apply-coupon">Apply Coupon</button>
+    <p id="coupon-message"></p>
+</div>
+
+<p id="checkout-discount"></p>
+<p id="checkout-total"></p>
+
+        <button type="submit">Place Order</button>
+    </form>
+
+    <div id="order-message"></div>
+</section>
+
+<section id="my-orders" class="my-orders">
+    <h2>My Orders</h2>
+    <div id="orders-list">
+        <p>No orders placed yet.</p>
+    </div>
+</section>
+
+<!-- ADMIN PANEL -->
+<section id="admin-panel" class="admin-panel">
+
+    <h2>ShopEase Admin Dashboard</h2>
+
+    <div class="admin-stats">
+
+        <div class="admin-card">
+            <h3>Total Orders</h3>
+            <p id="admin-total-orders">0</p>
+        </div>
+
+        <div class="admin-card">
+            <h3>Total Revenue</h3>
+            <p id="admin-total-revenue">₹0</p>
+        </div>
+
+    </div>
+
+    <h2>Manage Orders</h2>
+
+    <div id="admin-orders">
+        <p>No orders available.</p>
+    </div>
+    <hr>
+
+<h2>Manage Products</h2>
+
+<form id="product-form" class="product-form">
+
+    <input type="text"
+           id="product-name"
+           placeholder="Product Name"
+           required>
+
+    <input type="number"
+           id="product-price"
+           placeholder="Product Price"
+           min="1"
+           required>
+
+    <select id="product-category" required>
+        <option value="">Select Category</option>
+        <option value="mobile">Mobile</option>
+        <option value="laptop">Laptop</option>
+        <option value="shoes">Shoes</option>
+        <option value="watch">Watch</option>
+    </select>
+
+    <input type="text"
+           id="product-image"
+           placeholder="Product Emoji (e.g. 📱)"
+           required>
+
+    <button type="submit">Add Product</button>
+
+</form>
+
+<h3>Existing Products</h3>
+
+<div id="admin-products">
+    <p>No products available.</p>
+</div>
+<hr>
+
+<h2>Manage Coupons</h2>
+
+<form id="coupon-form">
+    <input type="text" id="new-coupon-code"
+           placeholder="Coupon Code" required>
+
+    <select id="new-coupon-type" required>
+        <option value="percentage">Percentage Discount</option>
+        <option value="fixed">Fixed Amount Discount</option>
+    </select>
+
+    <input type="number" id="new-coupon-value"
+           placeholder="Discount Value" min="1" required>
+
+    <button type="submit">Add Coupon</button>
+</form>
+
+<h3>Existing Coupons</h3>
+<div id="admin-coupons"></div>
+
+</section>
+<!-- CUSTOMER ACCOUNT -->
+<section id="account-section" class="account-section">
+
+    <h2>Customer Account</h2>
+
+    <div class="account-container">
+
+        <!-- REGISTRATION -->
+        <div class="account-box">
+            <h3>Create Account</h3>
+
+            <form id="register-form">
+
+                <input type="text"
+                       id="register-name"
+                       placeholder="Full Name"
+                       required>
+
+                <input type="email"
+                       id="register-email"
+                       placeholder="Email Address"
+                       required>
+
+                <input type="password"
+                       id="register-password"
+                       placeholder="Create Password"
+                       minlength="6"
+                       required>
+
+                <button type="submit">Register</button>
+
+            </form>
+        </div>
+        <!-- CUSTOMER PROFILE -->
+<div id="profile-section" class="profile-section" style="display:none;">
+
+    <h3>My Profile</h3>
+
+    <form id="profile-form">
+
+        <input type="text"
+               id="profile-name"
+               placeholder="Full Name"
+               required>
+
+        <input type="email"
+               id="profile-email"
+               placeholder="Email Address"
+               required>
+
+        <input type="tel"
+               id="profile-phone"
+               placeholder="Phone Number">
+
+        <button type="submit">Update Profile</button>
+
+    </form>
+
+    <p id="profile-message"></p>
+
+</div>
+
+        <!-- LOGIN -->
+        <div class="account-box">
+            <h3>Customer Login</h3>
+
+            <form id="login-form">
+
+                <input type="email"
+                       id="login-email"
+                       placeholder="Email Address"
+                       required>
+
+                <input type="password"
+                       id="login-password"
+                       placeholder="Password"
+                       required>
+
+                <button type="submit">Login</button>
+
+            </form>
+        </div>
+
+    </div>
+
+    <p id="account-message"></p>
+
+</section>
+
+    <footer>
+        <p>© 2026 ShopEase. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
