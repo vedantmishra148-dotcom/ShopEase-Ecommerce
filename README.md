@@ -1,0 +1,66 @@
+# ShopEase – Full-Stack E-Commerce Application
+
+ShopEase is a full-stack e-commerce web application built using HTML, CSS, JavaScript, ASP.NET Core Web API, Entity Framework Core, and Microsoft SQL Server.
+
+The application provides an online shopping experience with product browsing, cart management, secure customer authentication, order processing, coupon discounts, and an admin dashboard.
+
+## Features
+
+### Customer Features
+
+- Browse products from the database.
+- Search products and filter by category.
+- View product details.
+- Add products to cart and wishlist.
+- Register and log in securely.
+- Place orders and view order history.
+- Apply coupon codes during checkout.
+- Submit product reviews and ratings.
+
+### Admin Features
+
+- Admin authentication and role-based authorization.
+- Admin dashboard.
+- Add, edit, and delete products.
+- View and manage customer orders.
+- Update order statuses.
+- Manage discount coupons.
+- View order and revenue statistics.
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Frontend structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Frontend functionality |
+| C# | Backend programming |
+| ASP.NET Core Web API (.NET 10) | REST API |
+| Entity Framework Core | Database operations |
+| Microsoft SQL Server 2019 | Database |
+| ASP.NET Core Identity | User authentication |
+| JWT | API authentication |
+| Visual Studio 2022 | Development |
+| SQL Server Management Studio | Database management |
+
+## Project Structure
+
+ShopEase-Ecommerce/
+│
+├── Frontend/
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+├── Backend/
+│   ├── Controllers/
+│   ├── Data/
+│   ├── DTOs/
+│   ├── Migrations/
+│   ├── Models/
+│   ├── Services/
+│   ├── Program.cs
+│   ├── ShopEaseAPI.csproj
+│   └── appsettings.json
+│
+├── .gitignore
+└── README.md
