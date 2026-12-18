@@ -79,3 +79,31 @@ git clone https://github.com/vedantmishra148-dotcom/ShopEase-Ecommerce.git
 3. Configure JWT
 
 Set the JWT signing key using ASP.NET Core User Secrets or an environment variable. Never publish secret keys.
+4. Apply Database Migrations
+
+Open Package Manager Console in Visual Studio and run:
+
+Update-Database
+
+5. Run the Backend
+
+Run the ASP.NET Core API project from Visual Studio.
+
+Swagger URL:
+
+https://localhost:7201/swagger
+
+6. Run the Frontend
+
+Open the "Frontend" folder and run "index.html" using Visual Studio or a local development server such as Live Server.
+Future Improvements
+
+- Deploy the frontend and backend online.
+- Use a hosted SQL database.
+- Integrate a payment gateway.
+- Store product reviews and ratings in SQL Server.
+- Add automated unit and integration tests.
+
+Author
+
+Developed as a full-stack portfolio project to demonstrate frontend development, ASP.NET Core Web API, database management, authentication, and e-commerce functionality.
